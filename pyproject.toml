@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mameans"
+version = "0.1.0"
+description = "Heterogeneous Memory-Augmented Means (MA-Means) with bounded multi-horizon statistical/fingerprint tables and GPU-CPU co-execution"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "torch>=2.2",
+    "triton>=3.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+real = [
+    "faiss-cpu>=1.16",
+    "flash-kmeans>=0.3.1",
+    "h5py>=3.10",
+    "matplotlib>=3.8",
+    "huggingface_hub>=0.20",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

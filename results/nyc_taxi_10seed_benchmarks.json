@@ -1,0 +1,857 @@
+{
+  "meta": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "torch": "2.14.1+cu130",
+    "nepochs": 5.0,
+    "n_train": 20000000,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "timestamp": "2026-11-22 02:47:29"
+  },
+  "benchmarks": {
+    "nyc-taxi-4d": {
+      "n_train": 19980000,
+      "d": 4,
+      "by_k": {
+        "1024": {
+          "summary": {
+            "official_emeans_bf16": {
+              "n_seeds": 10,
+              "test_mse_mean": 0.06681318539892692,
+              "test_mse_std": 0.0025705109694229957,
+              "train_mse_mean": 0.08376062603943878,
+              "train_mse_std": 0.0038331513663522783,
+              "wall_time_ms_mean": 309.88239599973895,
+              "wall_time_ms_std": 1.1917033094652059,
+              "dead_mean": 0.1,
+              "dead_max": 1,
+              "splits_mean": 0.0,
+              "teleports_mean": 0.0
+            },
+            "ma_core_bf16_graph": {
+              "n_seeds": 10,
+              "test_mse_mean": 0.028092031910514688,
+              "test_mse_std": 0.001177185046803614,
+              "train_mse_mean": 0.03334086905454346,
+              "train_mse_std": 0.00054232578291907,
+              "wall_time_ms_mean": 704.0437857016514,
+              "wall_time_ms_std": 18.59409086516783,
+              "dead_mean": 0.1,
+              "dead_max": 1,
+              "splits_mean": 893.0,
+              "teleports_mean": 301.1,
+              "delta_pct_mean": -57.89568258856242,
+              "delta_pct_std": 2.420522410291775,
+              "train_delta_pct_mean": -60.11755717906652,
+              "train_delta_pct_std": 1.9957718060584277,
+              "wins_vs_ref": 10,
+              "train_wins_vs_ref": 10,
+              "p_value_two_sided": 1.0528015241801061e-11,
+              "train_p_value_two_sided": 1.8645701977924984e-11,
+              "time_ratio_vs_ref": 2.2719708986058196
+            },
+            "meta_port_fp32": {
+              "n_seeds": 10,
+              "test_mse_mean": 0.06562409153354429,
+              "test_mse_std": 0.0037897956278750617,
+              "train_mse_mean": 0.0817144424970283,
+              "train_mse_std": 0.004162106214247726,
+              "wall_time_ms_mean": 3305.098649300635,
+              "wall_time_ms_std": 6.715138619282708,
+              "dead_mean": 0.2,
+              "dead_max": 1,
+              "splits_mean": 283.6,
+              "teleports_mean": 0.0
+            },
+            "ma_core_fp32": {
+              "n_seeds": 10,
+              "test_mse_mean": 0.028744567844848253,
+              "test_mse_std": 0.0010882200714455975,
+              "train_mse_mean": 0.03319290700558256,
+              "train_mse_std": 0.0006431266291496977,
+              "wall_time_ms_mean": 3831.62534529838,
+              "wall_time_ms_std": 10.323668474255157,
+              "dead_mean": 0.3,
+              "dead_max": 1,
+              "splits_mean": 872.0,
+              "teleports_mean": 294.3,
+              "delta_pct_mean": -56.0403172032044,
+              "delta_pct_std": 3.4019634536517045,
+              "train_delta_pct_mean": -59.279054043228214,
+              "train_delta_pct_std": 2.3284677154064717,
+              "wins_vs_ref": 10,
+              "train_wins_vs_ref": 10,
+              "p_value_two_sided": 5.469483706344129e-10,
+              "train_p_value_two_sided": 5.4860059209784545e-11,
+              "time_ratio_vs_ref": 1.1593074070903024
+            }
+          },
+          "runs": {
+            "official_emeans_bf16": [
+              {
+                "seed": 42,
+                "test_mse": 0.07048584691170749,
+                "train_mse": 0.0846310534179635,
+                "dead_clusters": 0,
+                "wall_time_ms": 310.960859998886
+              },
+              {
+                "seed": 43,
+                "test_mse": 0.06332070294031024,
+                "train_mse": 0.08318053047164055,
+                "dead_clusters": 0,
+                "wall_time_ms": 310.4433139960747
+              },
+              {
+                "seed": 44,
+                "test_mse": 0.06897554469968208,
+                "train_mse": 0.08136593005719649,
+                "dead_clusters": 0,
+                "wall_time_ms": 309.6068649974768
+              },
+              {
+                "seed": 45,
+                "test_mse": 0.06869964669203096,
+                "train_mse": 0.08378051586616138,
+                "dead_clusters": 0,
+                "wall_time_ms": 307.7841440026532
+              },
+              {
+                "seed": 46,
+                "test_mse": 0.0668856083899851,
+                "train_mse": 0.09294241038785239,
+                "dead_clusters": 0,
+                "wall_time_ms": 310.96403599804034
+              },
+              {
+                "seed": 47,
+                "test_mse": 0.0682456032968173,
+                "train_mse": 0.07753217754209676,
+                "dead_clusters": 1,
+                "wall_time_ms": 310.4186060008942
+              },
+              {
+                "seed": 48,
+                "test_mse": 0.06293348564464496,
+                "train_mse": 0.0837433469601652,
+                "dead_clusters": 0,
+                "wall_time_ms": 310.66304099658737
+              },
+              {
+                "seed": 49,
+                "test_mse": 0.06527190877756855,
+                "train_mse": 0.08266995781346323,
+                "dead_clusters": 0,
+                "wall_time_ms": 310.22518800455146
+              },
+              {
+                "seed": 50,
+                "test_mse": 0.06492272367524853,
+                "train_mse": 0.08314153703652183,
+                "dead_clusters": 0,
+                "wall_time_ms": 307.73288500495255
+              },
+              {
+                "seed": 51,
+                "test_mse": 0.06839078296127404,
+                "train_mse": 0.08461880084132645,
+                "dead_clusters": 0,
+                "wall_time_ms": 310.0250209972728
+              }
+            ],
+            "ma_core_bf16_graph": [
+              {
+                "seed": 42,
+                "test_mse": 0.027870572348280942,
+                "train_mse": 0.032774316329359905,
+                "dead_clusters": 1,
+                "wall_time_ms": 672.9333260009298,
+                "n_splits": 812,
+                "n_teleports": 307
+              },
+              {
+                "seed": 43,
+                "test_mse": 0.028548981827484582,
+                "train_mse": 0.034115597859486764,
+                "dead_clusters": 0,
+                "wall_time_ms": 704.9379730015062,
+                "n_splits": 944,
+                "n_teleports": 298
+              },
+              {
+                "seed": 44,
+                "test_mse": 0.02606347566906098,
+                "train_mse": 0.03276997988526749,
+                "dead_clusters": 0,
+                "wall_time_ms": 693.059967001318,
+                "n_splits": 842,
+                "n_teleports": 304
+              },
+              {
+                "seed": 45,
+                "test_mse": 0.02985440281892693,
+                "train_mse": 0.033076772849608964,
+                "dead_clusters": 0,
+                "wall_time_ms": 715.9132770029828,
+                "n_splits": 921,
+                "n_teleports": 296
+              },
+              {
+                "seed": 46,
+                "test_mse": 0.02996076765712927,
+                "train_mse": 0.033089920774037024,
+                "dead_clusters": 0,
+                "wall_time_ms": 700.9763960013515,
+                "n_splits": 811,
+                "n_teleports": 316
+              },
+              {
+                "seed": 47,
+                "test_mse": 0.027513650097184723,
+                "train_mse": 0.03380959149827793,
+                "dead_clusters": 0,
+                "wall_time_ms": 743.0050230032066,
+                "n_splits": 984,
+                "n_teleports": 310
+              },
+              {
+                "seed": 48,
+                "test_mse": 0.02789815161329657,
+                "train_mse": 0.03322136057176839,
+                "dead_clusters": 0,
+                "wall_time_ms": 691.512130004412,
+                "n_splits": 703,
+                "n_teleports": 299
+              },
+              {
+                "seed": 49,
+                "test_mse": 0.0270901462487365,
+                "train_mse": 0.0333605953495446,
+                "dead_clusters": 0,
+                "wall_time_ms": 708.9397099989583,
+                "n_splits": 1069,
+                "n_teleports": 298
+              },
+              {
+                "seed": 50,
+                "test_mse": 0.02781215590356939,
+                "train_mse": 0.0329231867128689,
+                "dead_clusters": 0,
+                "wall_time_ms": 713.8670639978955,
+                "n_splits": 865,
+                "n_teleports": 289
+              },
+              {
+                "seed": 51,
+                "test_mse": 0.028308014921476974,
+                "train_mse": 0.03426736871521467,
+                "dead_clusters": 0,
+                "wall_time_ms": 695.2929910039529,
+                "n_splits": 979,
+                "n_teleports": 294
+              }
+            ],
+            "meta_port_fp32": [
+              {
+                "seed": 42,
+                "test_mse": 0.06589611243376722,
+                "train_mse": 0.0793837117263064,
+                "dead_clusters": 1,
+                "wall_time_ms": 3316.1015059959027,
+                "n_splits": 283
+              },
+              {
+                "seed": 43,
+                "test_mse": 0.06399821242392151,
+                "train_mse": 0.07723195552988088,
+                "dead_clusters": 1,
+                "wall_time_ms": 3302.753040996322,
+                "n_splits": 274
+              },
+              {
+                "seed": 44,
+                "test_mse": 0.06468991844296658,
+                "train_mse": 0.08177542087698991,
+                "dead_clusters": 0,
+                "wall_time_ms": 3308.398501998454,
+                "n_splits": 268
+              },
+              {
+                "seed": 45,
+                "test_mse": 0.0723323986424618,
+                "train_mse": 0.08470932101835858,
+                "dead_clusters": 0,
+                "wall_time_ms": 3296.5125210030237,
+                "n_splits": 293
+              },
+              {
+                "seed": 46,
+                "test_mse": 0.06896342298611867,
+                "train_mse": 0.08710082882061787,
+                "dead_clusters": 0,
+                "wall_time_ms": 3293.3877809991827,
+                "n_splits": 282
+              },
+              {
+                "seed": 47,
+                "test_mse": 0.06217134920577004,
+                "train_mse": 0.08847286343534755,
+                "dead_clusters": 0,
+                "wall_time_ms": 3308.0382070038468,
+                "n_splits": 283
+              },
+              {
+                "seed": 48,
+                "test_mse": 0.06578659822070645,
+                "train_mse": 0.08206995373904157,
+                "dead_clusters": 0,
+                "wall_time_ms": 3308.709502001875,
+                "n_splits": 283
+              },
+              {
+                "seed": 49,
+                "test_mse": 0.06584156424190524,
+                "train_mse": 0.07746788255025265,
+                "dead_clusters": 0,
+                "wall_time_ms": 3310.316335002426,
+                "n_splits": 300
+              },
+              {
+                "seed": 50,
+                "test_mse": 0.06810466638444798,
+                "train_mse": 0.07642878786508718,
+                "dead_clusters": 0,
+                "wall_time_ms": 3304.554635004024,
+                "n_splits": 290
+              },
+              {
+                "seed": 51,
+                "test_mse": 0.05845667235337747,
+                "train_mse": 0.08250369940840051,
+                "dead_clusters": 0,
+                "wall_time_ms": 3302.2144630012917,
+                "n_splits": 280
+              }
+            ],
+            "ma_core_fp32": [
+              {
+                "seed": 42,
+                "test_mse": 0.03028540501067373,
+                "train_mse": 0.032938728065568336,
+                "dead_clusters": 0,
+                "wall_time_ms": 3827.52173699555,
+                "n_splits": 805,
+                "n_teleports": 294
+              },
+              {
+                "seed": 43,
+                "test_mse": 0.03075013796587174,
+                "train_mse": 0.03326117348284663,
+                "dead_clusters": 0,
+                "wall_time_ms": 3816.4045290031936,
+                "n_splits": 980,
+                "n_teleports": 287
+              },
+              {
+                "seed": 44,
+                "test_mse": 0.027862033904738133,
+                "train_mse": 0.03335783062818523,
+                "dead_clusters": 1,
+                "wall_time_ms": 3824.9399329943117,
+                "n_splits": 942,
+                "n_teleports": 303
+              },
+              {
+                "seed": 45,
+                "test_mse": 0.027732258278707105,
+                "train_mse": 0.03348324020859939,
+                "dead_clusters": 0,
+                "wall_time_ms": 3832.3142410008586,
+                "n_splits": 972,
+                "n_teleports": 288
+              },
+              {
+                "seed": 46,
+                "test_mse": 0.028036908719171874,
+                "train_mse": 0.03404617546697432,
+                "dead_clusters": 0,
+                "wall_time_ms": 3851.3720920018386,
+                "n_splits": 826,
+                "n_teleports": 312
+              },
+              {
+                "seed": 47,
+                "test_mse": 0.028324631154335363,
+                "train_mse": 0.03226309194264832,
+                "dead_clusters": 1,
+                "wall_time_ms": 3836.541437995038,
+                "n_splits": 784,
+                "n_teleports": 302
+              },
+              {
+                "seed": 48,
+                "test_mse": 0.027935735437355336,
+                "train_mse": 0.03295776423138381,
+                "dead_clusters": 0,
+                "wall_time_ms": 3838.9405389971216,
+                "n_splits": 893,
+                "n_teleports": 290
+              },
+              {
+                "seed": 49,
+                "test_mse": 0.02961964253758472,
+                "train_mse": 0.03253546627587113,
+                "dead_clusters": 0,
+                "wall_time_ms": 3820.315404002031,
+                "n_splits": 784,
+                "n_teleports": 287
+              },
+              {
+                "seed": 50,
+                "test_mse": 0.028144003306083677,
+                "train_mse": 0.03432278472800717,
+                "dead_clusters": 1,
+                "wall_time_ms": 3839.390873996308,
+                "n_splits": 906,
+                "n_teleports": 284
+              },
+              {
+                "seed": 51,
+                "test_mse": 0.02875492213396085,
+                "train_mse": 0.032762815025741264,
+                "dead_clusters": 0,
+                "wall_time_ms": 3828.5126659975504,
+                "n_splits": 828,
+                "n_teleports": 296
+              }
+            ]
+          }
+        },
+        "4096": {
+          "summary": {
+            "official_emeans_bf16": {
+              "n_seeds": 10,
+              "test_mse_mean": 0.03142122222935878,
+              "test_mse_std": 0.0027295105860988896,
+              "train_mse_mean": 0.03635695142161925,
+              "train_mse_std": 0.0015082410528238243,
+              "wall_time_ms_mean": 784.3639235012233,
+              "wall_time_ms_std": 1.5133269002957686,
+              "dead_mean": 1.0,
+              "dead_max": 2,
+              "splits_mean": 0.0,
+              "teleports_mean": 0.0
+            },
+            "ma_core_bf16_graph": {
+              "n_seeds": 10,
+              "test_mse_mean": 0.011952522926983018,
+              "test_mse_std": 0.00035427020989343245,
+              "train_mse_mean": 0.014256364572913929,
+              "train_mse_std": 0.00033506303588047944,
+              "wall_time_ms_mean": 1071.7283366982883,
+              "wall_time_ms_std": 22.330564001564095,
+              "dead_mean": 60.0,
+              "dead_max": 65,
+              "splits_mean": 4139.2,
+              "teleports_mean": 1430.4,
+              "delta_pct_mean": -61.66283539211122,
+              "delta_pct_std": 3.9927003380510535,
+              "train_delta_pct_mean": -60.737369786209044,
+              "train_delta_pct_std": 1.6278118577990706,
+              "wins_vs_ref": 10,
+              "train_wins_vs_ref": 10,
+              "p_value_two_sided": 5.27883945628247e-09,
+              "train_p_value_two_sided": 3.5182593824616373e-12,
+              "time_ratio_vs_ref": 1.3663661784880865
+            },
+            "meta_port_fp32": {
+              "n_seeds": 10,
+              "test_mse_mean": 0.030637338282685122,
+              "test_mse_std": 0.0016165743692624687,
+              "train_mse_mean": 0.036472852945623926,
+              "train_mse_std": 0.0013950843466133734,
+              "wall_time_ms_mean": 11564.823720399727,
+              "wall_time_ms_std": 9.670265782215315,
+              "dead_mean": 1.0,
+              "dead_max": 4,
+              "splits_mean": 337.5,
+              "teleports_mean": 0.0
+            },
+            "ma_core_fp32": {
+              "n_seeds": 10,
+              "test_mse_mean": 0.01192852726393283,
+              "test_mse_std": 0.00037240753696416947,
+              "train_mse_mean": 0.014393754131867862,
+              "train_mse_std": 0.00047103948058996515,
+              "wall_time_ms_mean": 12368.349551699794,
+              "wall_time_ms_std": 18.27078953929896,
+              "dead_mean": 60.7,
+              "dead_max": 70,
+              "splits_mean": 3970.1,
+              "teleports_mean": 1434.9,
+              "delta_pct_mean": -60.94018748031324,
+              "delta_pct_std": 2.8662197987348863,
+              "train_delta_pct_mean": -60.479586138318055,
+              "train_delta_pct_std": 2.0700244939860015,
+              "wins_vs_ref": 10,
+              "train_wins_vs_ref": 10,
+              "p_value_two_sided": 1.2274627124668314e-10,
+              "train_p_value_two_sided": 5.478185836613535e-12,
+              "time_ratio_vs_ref": 1.069480162493328
+            }
+          },
+          "runs": {
+            "official_emeans_bf16": [
+              {
+                "seed": 42,
+                "test_mse": 0.028530590297304002,
+                "train_mse": 0.03637772328858413,
+                "dead_clusters": 2,
+                "wall_time_ms": 780.9573370032012
+              },
+              {
+                "seed": 43,
+                "test_mse": 0.029886602071246177,
+                "train_mse": 0.035730532692688194,
+                "dead_clusters": 0,
+                "wall_time_ms": 782.8815159955411
+              },
+              {
+                "seed": 44,
+                "test_mse": 0.031795292639672214,
+                "train_mse": 0.03604272969792491,
+                "dead_clusters": 2,
+                "wall_time_ms": 784.0882449963829
+              },
+              {
+                "seed": 45,
+                "test_mse": 0.029865163468221972,
+                "train_mse": 0.035907956463713316,
+                "dead_clusters": 0,
+                "wall_time_ms": 785.6353590032086
+              },
+              {
+                "seed": 46,
+                "test_mse": 0.03509102208347527,
+                "train_mse": 0.03519567491605299,
+                "dead_clusters": 1,
+                "wall_time_ms": 783.8742420062772
+              },
+              {
+                "seed": 47,
+                "test_mse": 0.03542446873098241,
+                "train_mse": 0.03950859030238807,
+                "dead_clusters": 2,
+                "wall_time_ms": 785.025452998525
+              },
+              {
+                "seed": 48,
+                "test_mse": 0.02979392349815629,
+                "train_mse": 0.0379728358665569,
+                "dead_clusters": 0,
+                "wall_time_ms": 786.023805005243
+              },
+              {
+                "seed": 49,
+                "test_mse": 0.03318061458743829,
+                "train_mse": 0.0363867538204491,
+                "dead_clusters": 1,
+                "wall_time_ms": 785.15447400423
+              },
+              {
+                "seed": 50,
+                "test_mse": 0.02748258625488396,
+                "train_mse": 0.03393562237653066,
+                "dead_clusters": 2,
+                "wall_time_ms": 784.6449569988181
+              },
+              {
+                "seed": 51,
+                "test_mse": 0.03316195866220723,
+                "train_mse": 0.03651109479130423,
+                "dead_clusters": 0,
+                "wall_time_ms": 785.3538470008061
+              }
+            ],
+            "ma_core_bf16_graph": [
+              {
+                "seed": 42,
+                "test_mse": 0.012071725679516794,
+                "train_mse": 0.013776378747284932,
+                "dead_clusters": 59,
+                "wall_time_ms": 1071.498960001918,
+                "n_splits": 4389,
+                "n_teleports": 1427
+              },
+              {
+                "seed": 43,
+                "test_mse": 0.011631963597218959,
+                "train_mse": 0.014533127340915842,
+                "dead_clusters": 61,
+                "wall_time_ms": 1041.1408449945156,
+                "n_splits": 4044,
+                "n_teleports": 1428
+              },
+              {
+                "seed": 44,
+                "test_mse": 0.011428377716215394,
+                "train_mse": 0.014542849675608406,
+                "dead_clusters": 65,
+                "wall_time_ms": 1089.2841199965915,
+                "n_splits": 4050,
+                "n_teleports": 1456
+              },
+              {
+                "seed": 45,
+                "test_mse": 0.012280603161864911,
+                "train_mse": 0.014505790416694132,
+                "dead_clusters": 63,
+                "wall_time_ms": 1101.8687509931624,
+                "n_splits": 4705,
+                "n_teleports": 1390
+              },
+              {
+                "seed": 46,
+                "test_mse": 0.012071594286521204,
+                "train_mse": 0.014270018457224969,
+                "dead_clusters": 62,
+                "wall_time_ms": 1093.4639339975547,
+                "n_splits": 4304,
+                "n_teleports": 1462
+              },
+              {
+                "seed": 47,
+                "test_mse": 0.011607250651498006,
+                "train_mse": 0.01474354914632989,
+                "dead_clusters": 61,
+                "wall_time_ms": 1040.5902889979188,
+                "n_splits": 3609,
+                "n_teleports": 1440
+              },
+              {
+                "seed": 48,
+                "test_mse": 0.01184980357220666,
+                "train_mse": 0.01429329166118277,
+                "dead_clusters": 58,
+                "wall_time_ms": 1059.1783929994563,
+                "n_splits": 3995,
+                "n_teleports": 1406
+              },
+              {
+                "seed": 49,
+                "test_mse": 0.012214730204511618,
+                "train_mse": 0.013886884703875104,
+                "dead_clusters": 54,
+                "wall_time_ms": 1051.417713999399,
+                "n_splits": 4088,
+                "n_teleports": 1405
+              },
+              {
+                "seed": 50,
+                "test_mse": 0.012578181814826212,
+                "train_mse": 0.014176512892688505,
+                "dead_clusters": 59,
+                "wall_time_ms": 1085.252932003641,
+                "n_splits": 4029,
+                "n_teleports": 1447
+              },
+              {
+                "seed": 51,
+                "test_mse": 0.011790998585450421,
+                "train_mse": 0.013835242687334739,
+                "dead_clusters": 58,
+                "wall_time_ms": 1083.587428998726,
+                "n_splits": 4179,
+                "n_teleports": 1443
+              }
+            ],
+            "meta_port_fp32": [
+              {
+                "seed": 42,
+                "test_mse": 0.029643406651063846,
+                "train_mse": 0.03701690573994894,
+                "dead_clusters": 2,
+                "wall_time_ms": 11552.00745700131,
+                "n_splits": 362
+              },
+              {
+                "seed": 43,
+                "test_mse": 0.028794192509804403,
+                "train_mse": 0.03861244717440176,
+                "dead_clusters": 1,
+                "wall_time_ms": 11564.168862998486,
+                "n_splits": 334
+              },
+              {
+                "seed": 44,
+                "test_mse": 0.03347414398995721,
+                "train_mse": 0.03729276706338728,
+                "dead_clusters": 0,
+                "wall_time_ms": 11575.711309000326,
+                "n_splits": 349
+              },
+              {
+                "seed": 45,
+                "test_mse": 0.031165165088201406,
+                "train_mse": 0.03604173006428822,
+                "dead_clusters": 0,
+                "wall_time_ms": 11554.87558299501,
+                "n_splits": 340
+              },
+              {
+                "seed": 46,
+                "test_mse": 0.03080899472530307,
+                "train_mse": 0.03546877220516093,
+                "dead_clusters": 0,
+                "wall_time_ms": 11561.05536800169,
+                "n_splits": 343
+              },
+              {
+                "seed": 47,
+                "test_mse": 0.03158382082846146,
+                "train_mse": 0.036536397663841966,
+                "dead_clusters": 4,
+                "wall_time_ms": 11575.4673870033,
+                "n_splits": 349
+              },
+              {
+                "seed": 48,
+                "test_mse": 0.03248993734520459,
+                "train_mse": 0.035227716341950856,
+                "dead_clusters": 0,
+                "wall_time_ms": 11579.778065002756,
+                "n_splits": 316
+              },
+              {
+                "seed": 49,
+                "test_mse": 0.030246858628338095,
+                "train_mse": 0.0342472544581283,
+                "dead_clusters": 2,
+                "wall_time_ms": 11568.017509998754,
+                "n_splits": 333
+              },
+              {
+                "seed": 50,
+                "test_mse": 0.029940611457466525,
+                "train_mse": 0.03584375994978686,
+                "dead_clusters": 0,
+                "wall_time_ms": 11555.40822599869,
+                "n_splits": 327
+              },
+              {
+                "seed": 51,
+                "test_mse": 0.028226251603050596,
+                "train_mse": 0.03844077879534417,
+                "dead_clusters": 1,
+                "wall_time_ms": 11561.74743599695,
+                "n_splits": 322
+              }
+            ],
+            "ma_core_fp32": [
+              {
+                "seed": 42,
+                "test_mse": 0.01227040787168878,
+                "train_mse": 0.015143488329732079,
+                "dead_clusters": 63,
+                "wall_time_ms": 12352.3368640017,
+                "n_splits": 3968,
+                "n_teleports": 1438
+              },
+              {
+                "seed": 43,
+                "test_mse": 0.012044693150523686,
+                "train_mse": 0.014234845855747478,
+                "dead_clusters": 65,
+                "wall_time_ms": 12373.446394005441,
+                "n_splits": 3917,
+                "n_teleports": 1428
+              },
+              {
+                "seed": 44,
+                "test_mse": 0.012036162043204165,
+                "train_mse": 0.014075225776775181,
+                "dead_clusters": 65,
+                "wall_time_ms": 12374.11069800146,
+                "n_splits": 4531,
+                "n_teleports": 1429
+              },
+              {
+                "seed": 45,
+                "test_mse": 0.01128639973638257,
+                "train_mse": 0.013901135658202652,
+                "dead_clusters": 55,
+                "wall_time_ms": 12358.952752998448,
+                "n_splits": 3809,
+                "n_teleports": 1426
+              },
+              {
+                "seed": 46,
+                "test_mse": 0.01199150223434896,
+                "train_mse": 0.014900884854636242,
+                "dead_clusters": 61,
+                "wall_time_ms": 12366.35085799935,
+                "n_splits": 3281,
+                "n_teleports": 1468
+              },
+              {
+                "seed": 47,
+                "test_mse": 0.01181747845772787,
+                "train_mse": 0.014959544581904228,
+                "dead_clusters": 54,
+                "wall_time_ms": 12373.724953999044,
+                "n_splits": 4231,
+                "n_teleports": 1447
+              },
+              {
+                "seed": 48,
+                "test_mse": 0.011549222086714378,
+                "train_mse": 0.013804197607088344,
+                "dead_clusters": 64,
+                "wall_time_ms": 12381.235326000024,
+                "n_splits": 4243,
+                "n_teleports": 1410
+              },
+              {
+                "seed": 49,
+                "test_mse": 0.01155021924689371,
+                "train_mse": 0.014474474455012766,
+                "dead_clusters": 70,
+                "wall_time_ms": 12401.090521001606,
+                "n_splits": 4517,
+                "n_teleports": 1398
+              },
+              {
+                "seed": 50,
+                "test_mse": 0.012397251354694909,
+                "train_mse": 0.014415440322259367,
+                "dead_clusters": 49,
+                "wall_time_ms": 12331.938311996055,
+                "n_splits": 3450,
+                "n_teleports": 1455
+              },
+              {
+                "seed": 51,
+                "test_mse": 0.012341936457149271,
+                "train_mse": 0.01402830387732029,
+                "dead_clusters": 61,
+                "wall_time_ms": 12370.30883699481,
+                "n_splits": 3754,
+                "n_teleports": 1450
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

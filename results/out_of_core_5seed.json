@@ -1,0 +1,255 @@
+{
+  "meta": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "torch": "2.14.1+cu130",
+    "n_train": 1000000,
+    "d": 256,
+    "k": 512,
+    "nepochs": 10.0,
+    "max_tiles": 32768,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "timestamp": "2026-11-23 05:34:49"
+  },
+  "summary": {
+    "meta_ooc_10ep": {
+      "n_seeds": 5,
+      "time_ms_med": 1455.8,
+      "time_ms_std": 29.5,
+      "pcie_gb_med": 9.537,
+      "pcie_naive_gb": 9.537,
+      "pcie_saved_pct_med": 0.0,
+      "pcie_saved_pct_std": 0.0,
+      "byp_ep_med": 0.0,
+      "byp_ep_std": 0.0,
+      "eff_ep_med": 10.0,
+      "test_mse_med": 106.5448,
+      "test_mse_std": 2.0371,
+      "dead_med": 0.0,
+      "total_false_positives": 0,
+      "runs": [
+        {
+          "seed": 42,
+          "time_ms": 1489.3741990001672,
+          "pcie_gb": 9.5367431640625,
+          "pcie_naive_gb": 9.5367431640625,
+          "pcie_saved_pct": 0.0,
+          "byp_ep": 0.0,
+          "eff_ep": 10.0,
+          "test_mse": 106.54477297136093,
+          "dead": 0,
+          "false_positives": 0
+        },
+        {
+          "seed": 43,
+          "time_ms": 1484.0998860001946,
+          "pcie_gb": 9.5367431640625,
+          "pcie_naive_gb": 9.5367431640625,
+          "pcie_saved_pct": 0.0,
+          "byp_ep": 0.0,
+          "eff_ep": 10.0,
+          "test_mse": 110.86235425113405,
+          "dead": 0,
+          "false_positives": 0
+        },
+        {
+          "seed": 44,
+          "time_ms": 1415.2479680001306,
+          "pcie_gb": 9.5367431640625,
+          "pcie_naive_gb": 9.5367431640625,
+          "pcie_saved_pct": 0.0,
+          "byp_ep": 0.0,
+          "eff_ep": 10.0,
+          "test_mse": 105.88476158359249,
+          "dead": 0,
+          "false_positives": 0
+        },
+        {
+          "seed": 45,
+          "time_ms": 1455.8334550001746,
+          "pcie_gb": 9.5367431640625,
+          "pcie_naive_gb": 9.5367431640625,
+          "pcie_saved_pct": 0.0,
+          "byp_ep": 0.0,
+          "eff_ep": 10.0,
+          "test_mse": 106.14735307015582,
+          "dead": 0,
+          "false_positives": 0
+        },
+        {
+          "seed": 46,
+          "time_ms": 1454.7330919999695,
+          "pcie_gb": 9.5367431640625,
+          "pcie_naive_gb": 9.5367431640625,
+          "pcie_saved_pct": 0.0,
+          "byp_ep": 0.0,
+          "eff_ep": 10.0,
+          "test_mse": 107.52012515167841,
+          "dead": 0,
+          "false_positives": 0
+        }
+      ]
+    },
+    "ma_ooc_neyman_byp": {
+      "n_seeds": 5,
+      "time_ms_med": 2930.2,
+      "time_ms_std": 103.2,
+      "pcie_gb_med": 8.158,
+      "pcie_naive_gb": 9.537,
+      "pcie_saved_pct_med": 14.45,
+      "pcie_saved_pct_std": 0.75,
+      "byp_ep_med": 1.476,
+      "byp_ep_std": 0.075,
+      "eff_ep_med": 8.557,
+      "test_mse_med": 85.3981,
+      "test_mse_std": 0.0221,
+      "dead_med": 0.0,
+      "total_false_positives": 0,
+      "runs": [
+        {
+          "seed": 42,
+          "time_ms": 3097.0654410000407,
+          "pcie_gb": 8.112321853637695,
+          "pcie_naive_gb": 9.536725997924805,
+          "pcie_saved_pct": 14.94,
+          "byp_ep": 1.524673,
+          "eff_ep": 8.525436634765626,
+          "test_mse": 85.36803275193576,
+          "dead": 0,
+          "false_positives": 0
+        },
+        {
+          "seed": 43,
+          "time_ms": 3062.4901090000094,
+          "pcie_gb": 8.15845775604248,
+          "pcie_naive_gb": 9.536725997924805,
+          "pcie_saved_pct": 14.45,
+          "byp_ep": 1.476003,
+          "eff_ep": 8.55691721875,
+          "test_mse": 85.39808734362713,
+          "dead": 0,
+          "false_positives": 0
+        },
+        {
+          "seed": 44,
+          "time_ms": 2909.5171520002623,
+          "pcie_gb": 8.166265487670898,
+          "pcie_naive_gb": 9.536725997924805,
+          "pcie_saved_pct": 14.37,
+          "byp_ep": 1.468067,
+          "eff_ep": 8.56247267578125,
+          "test_mse": 85.39264805238194,
+          "dead": 0,
+          "false_positives": 0
+        },
+        {
+          "seed": 45,
+          "time_ms": 2857.5881430001573,
+          "pcie_gb": 8.180731773376465,
+          "pcie_naive_gb": 9.536725997924805,
+          "pcie_saved_pct": 14.22,
+          "byp_ep": 1.452784,
+          "eff_ep": 8.565915859375,
+          "test_mse": 85.43001045339078,
+          "dead": 0,
+          "false_positives": 0
+        },
+        {
+          "seed": 46,
+          "time_ms": 2930.1938280000286,
+          "pcie_gb": 8.006309509277344,
+          "pcie_naive_gb": 9.536725997924805,
+          "pcie_saved_pct": 16.05,
+          "byp_ep": 1.636149,
+          "eff_ep": 8.371845296875,
+          "test_mse": 85.39824560434748,
+          "dead": 0,
+          "false_positives": 0
+        }
+      ]
+    },
+    "ma_ooc_unif_byp": {
+      "n_seeds": 5,
+      "time_ms_med": 2456.3,
+      "time_ms_std": 105.2,
+      "pcie_gb_med": 7.018,
+      "pcie_naive_gb": 9.537,
+      "pcie_saved_pct_med": 26.41,
+      "pcie_saved_pct_std": 0.91,
+      "byp_ep_med": 2.668,
+      "byp_ep_std": 0.091,
+      "eff_ep_med": 7.344,
+      "test_mse_med": 85.3981,
+      "test_mse_std": 0.0221,
+      "dead_med": 0.0,
+      "total_false_positives": 0,
+      "runs": [
+        {
+          "seed": 42,
+          "time_ms": 2524.272778000068,
+          "pcie_gb": 6.91286563873291,
+          "pcie_naive_gb": 9.536725997924805,
+          "pcie_saved_pct": 27.51,
+          "byp_ep": 2.777941,
+          "eff_ep": 7.297407623046875,
+          "test_mse": 85.36803274468485,
+          "dead": 0,
+          "false_positives": 0
+        },
+        {
+          "seed": 43,
+          "time_ms": 2418.304340999839,
+          "pcie_gb": 7.0305891036987305,
+          "pcie_naive_gb": 9.536725997924805,
+          "pcie_saved_pct": 26.28,
+          "byp_ep": 2.654499,
+          "eff_ep": 7.391085619140625,
+          "test_mse": 85.39808733104447,
+          "dead": 0,
+          "false_positives": 0
+        },
+        {
+          "seed": 44,
+          "time_ms": 2527.7942479997364,
+          "pcie_gb": 7.117447853088379,
+          "pcie_naive_gb": 9.536725997924805,
+          "pcie_saved_pct": 25.37,
+          "byp_ep": 2.563421,
+          "eff_ep": 7.492739302734375,
+          "test_mse": 85.39264804005408,
+          "dead": 0,
+          "false_positives": 0
+        },
+        {
+          "seed": 45,
+          "time_ms": 2270.5608470000698,
+          "pcie_gb": 7.017640113830566,
+          "pcie_naive_gb": 9.536725997924805,
+          "pcie_saved_pct": 26.41,
+          "byp_ep": 2.668077,
+          "eff_ep": 7.343974146484375,
+          "test_mse": 85.43001044286446,
+          "dead": 0,
+          "false_positives": 0
+        },
+        {
+          "seed": 46,
+          "time_ms": 2456.335613999727,
+          "pcie_gb": 6.914284706115723,
+          "pcie_naive_gb": 9.536725997924805,
+          "pcie_saved_pct": 27.5,
+          "byp_ep": 2.776453,
+          "eff_ep": 7.23926861328125,
+          "test_mse": 85.39824557058199,
+          "dead": 0,
+          "false_positives": 0
+        }
+      ]
+    }
+  }
+}

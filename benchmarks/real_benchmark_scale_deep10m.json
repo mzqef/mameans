@@ -1,0 +1,300 @@
+{
+  "tag": "real",
+  "faiss_gpu_available": true,
+  "device": "NVIDIA GeForce RTX 4090",
+  "n_train": 0,
+  "k": [
+    4096
+  ],
+  "seeds": [
+    42
+  ],
+  "methods": [
+    "meta_port",
+    "meta_official",
+    "ma_fast",
+    "ma_full",
+    "flash",
+    "faiss_gpu"
+  ],
+  "datasets": {
+    "deep10m": {
+      "4096": {
+        "meta_port": {
+          "status": "ok",
+          "n_seeds": 1,
+          "eff_ep_med": 5.0,
+          "eff_ep_std": 0.0,
+          "time_ms_med": 5914.316273,
+          "time_ms_std": 0.0,
+          "train_mse_med": 0.412247,
+          "train_mse_std": 0.0,
+          "test_mse_med": 0.413732,
+          "test_mse_std": 0.0,
+          "dead_med": 0.0,
+          "dead_std": 0.0,
+          "imb_med": 1.122663,
+          "imb_std": 0.0,
+          "mem_kb_med": 16.0,
+          "mem_kb_std": 0.0,
+          "byp_ep_med": 0.0,
+          "byp_ep_std": 0.0,
+          "peak_vram_gb_med": 8.449904,
+          "peak_vram_gb_std": 0.0,
+          "ivf": {
+            "recall@10@nprobe1": {
+              "med": 0.4312,
+              "std": 0.0
+            },
+            "recall@10@nprobe16": {
+              "med": 0.9293,
+              "std": 0.0
+            },
+            "recall@10@nprobe64": {
+              "med": 0.9874,
+              "std": 0.0
+            },
+            "recall@10@nprobe8": {
+              "med": 0.8571,
+              "std": 0.0
+            }
+          },
+          "extra_example": {
+            "batch_size": 131072,
+            "alpha0": 0.4302405797580155,
+            "total_steps": 385
+          }
+        },
+        "meta_official": {
+          "status": "ok",
+          "n_seeds": 1,
+          "eff_ep_med": 5.0,
+          "eff_ep_std": 0.0,
+          "time_ms_med": 557.626022,
+          "time_ms_std": 0.0,
+          "train_mse_med": 0.412122,
+          "train_mse_std": 0.0,
+          "test_mse_med": 0.413948,
+          "test_mse_std": 0.0,
+          "dead_med": 0.0,
+          "dead_std": 0.0,
+          "imb_med": 1.116369,
+          "imb_std": 0.0,
+          "mem_kb_med": 1536.0,
+          "mem_kb_std": 0.0,
+          "byp_ep_med": 0.0,
+          "byp_ep_std": 0.0,
+          "peak_vram_gb_med": 5.474382,
+          "peak_vram_gb_std": 0.0,
+          "ivf": {
+            "recall@10@nprobe1": {
+              "med": 0.4339,
+              "std": 0.0
+            },
+            "recall@10@nprobe16": {
+              "med": 0.9312,
+              "std": 0.0
+            },
+            "recall@10@nprobe64": {
+              "med": 0.9891,
+              "std": 0.0
+            },
+            "recall@10@nprobe8": {
+              "med": 0.8594,
+              "std": 0.0
+            }
+          },
+          "extra_example": {
+            "batch_size": 131072,
+            "alpha0": 0.4302405797580155,
+            "assignment_backend": "triton",
+            "objective": 4117158.881200254,
+            "n_splits": 80
+          }
+        },
+        "ma_fast": {
+          "status": "ok",
+          "n_seeds": 1,
+          "eff_ep_med": 1.400116,
+          "eff_ep_std": 0.0,
+          "time_ms_med": 1845.870247,
+          "time_ms_std": 0.0,
+          "train_mse_med": 0.415017,
+          "train_mse_std": 0.0,
+          "test_mse_med": 0.416377,
+          "test_mse_std": 0.0,
+          "dead_med": 0.0,
+          "dead_std": 0.0,
+          "imb_med": 1.135391,
+          "imb_std": 0.0,
+          "mem_kb_med": 634.0,
+          "mem_kb_std": 0.0,
+          "byp_ep_med": 0.0,
+          "byp_ep_std": 0.0,
+          "peak_vram_gb_med": 8.377023,
+          "peak_vram_gb_std": 0.0,
+          "ivf": {
+            "recall@10@nprobe1": {
+              "med": 0.4228,
+              "std": 0.0
+            },
+            "recall@10@nprobe16": {
+              "med": 0.9211,
+              "std": 0.0
+            },
+            "recall@10@nprobe64": {
+              "med": 0.9854,
+              "std": 0.0
+            },
+            "recall@10@nprobe8": {
+              "med": 0.8496,
+              "std": 0.0
+            }
+          },
+          "extra_example": {
+            "batch_size": 131072,
+            "alpha0": 0.4922058444265856,
+            "total_steps": 108,
+            "effective_epochs": 1.4001155466399198
+          }
+        },
+        "ma_full": {
+          "status": "ok",
+          "n_seeds": 1,
+          "eff_ep_med": 5.000569,
+          "eff_ep_std": 0.0,
+          "time_ms_med": 6731.780411,
+          "time_ms_std": 0.0,
+          "train_mse_med": 0.415848,
+          "train_mse_std": 0.0,
+          "test_mse_med": 0.417745,
+          "test_mse_std": 0.0,
+          "dead_med": 0.0,
+          "dead_std": 0.0,
+          "imb_med": 1.1726,
+          "imb_std": 0.0,
+          "mem_kb_med": 3137.367188,
+          "mem_kb_std": 0.0,
+          "byp_ep_med": 0.0,
+          "byp_ep_std": 0.0,
+          "peak_vram_gb_med": 16.051208,
+          "peak_vram_gb_std": 0.0,
+          "ivf": {
+            "recall@10@nprobe1": {
+              "med": 0.4112,
+              "std": 0.0
+            },
+            "recall@10@nprobe16": {
+              "med": 0.9215,
+              "std": 0.0
+            },
+            "recall@10@nprobe64": {
+              "med": 0.988,
+              "std": 0.0
+            },
+            "recall@10@nprobe8": {
+              "med": 0.8437,
+              "std": 0.0
+            }
+          },
+          "extra_example": {
+            "batch_size": 131072,
+            "alpha0": 0.4302405797580155,
+            "total_steps": 385,
+            "effective_epochs": 5.000568544059914
+          }
+        },
+        "flash": {
+          "status": "ok",
+          "n_seeds": 1,
+          "eff_ep_med": 25.0,
+          "eff_ep_std": 0.0,
+          "time_ms_med": 5202.74599,
+          "time_ms_std": 0.0,
+          "train_mse_med": 0.413811,
+          "train_mse_std": 0.0,
+          "test_mse_med": 0.415787,
+          "test_mse_std": 0.0,
+          "dead_med": 0.0,
+          "dead_std": 0.0,
+          "imb_med": 1.122555,
+          "imb_std": 0.0,
+          "mem_kb_med": 1536.0,
+          "mem_kb_std": 0.0,
+          "byp_ep_med": 0.0,
+          "byp_ep_std": 0.0,
+          "peak_vram_gb_med": 5.474436,
+          "peak_vram_gb_std": 0.0,
+          "ivf": {
+            "recall@10@nprobe1": {
+              "med": 0.4323,
+              "std": 0.0
+            },
+            "recall@10@nprobe16": {
+              "med": 0.9289,
+              "std": 0.0
+            },
+            "recall@10@nprobe64": {
+              "med": 0.9874,
+              "std": 0.0
+            },
+            "recall@10@nprobe8": {
+              "med": 0.8527,
+              "std": 0.0
+            }
+          },
+          "extra_example": {
+            "use_triton": true
+          }
+        },
+        "faiss_gpu": {
+          "status": "ok",
+          "n_seeds": 1,
+          "eff_ep_med": 25.0,
+          "eff_ep_std": 0.0,
+          "time_ms_med": 17938.986338,
+          "time_ms_std": 0.0,
+          "train_mse_med": 0.413966,
+          "train_mse_std": 0.0,
+          "test_mse_med": 0.415115,
+          "test_mse_std": 0.0,
+          "dead_med": 0.0,
+          "dead_std": 0.0,
+          "imb_med": 1.123676,
+          "imb_std": 0.0,
+          "mem_kb_med": 1536.0,
+          "mem_kb_std": 0.0,
+          "byp_ep_med": 0.0,
+          "byp_ep_std": 0.0,
+          "peak_vram_gb_med": 5.474436,
+          "peak_vram_gb_std": 0.0,
+          "ivf": {
+            "recall@10@nprobe1": {
+              "med": 0.4195,
+              "std": 0.0
+            },
+            "recall@10@nprobe16": {
+              "med": 0.9264,
+              "std": 0.0
+            },
+            "recall@10@nprobe64": {
+              "med": 0.9879,
+              "std": 0.0
+            },
+            "recall@10@nprobe8": {
+              "med": 0.8475,
+              "std": 0.0
+            }
+          },
+          "extra_example": {
+            "backend": "faiss.Kmeans(gpu=True)",
+            "objective": 4124416.5,
+            "niter": 25,
+            "interpreter": "/home/mzqef/.venvs/faiss-gpu/bin/python"
+          }
+        }
+      }
+    }
+  },
+  "elapsed_sec": 530.4
+}
