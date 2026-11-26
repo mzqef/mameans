@@ -192,3 +192,9 @@ code-and-evidence half of the release:
 - every figure and table is regenerated from those JSONs by the `benchmarks/generate_*.py`
   and `benchmarks/summarize_*.py` scripts documented above, which write to
   `results/figures/` by default.
+
+## License
+
+Released under the [MIT License](./LICENSE). You are free to use, modify and
+redistribute this code, including commercially, provided the copyright notice
+and permission notice are retained.
