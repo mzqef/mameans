@@ -83,7 +83,7 @@ PYTHONPATH=src CUDA_VISIBLE_DEVICES=0 python benchmarks/run_ma_frontier_10seed.p
 # 9. Doubling-grid scaling study, Layer 2 (n = 1M, 2M, 4M, 8M, 10M): e-means vs the MA family only.
 #    Fits T(e) = S + e*T_ep and reports the marginal per-row cost, the 5-epoch ratio and the
 #    overtake epoch.  Real sources: deep10m (up to 9.97M), nyc-taxi-4d (up to 19.98M),
-#    cohere10m (up to 4M, VRAM-capped), imagenet-clip and sift1m (single point).
+#    cohere10m (980k rows in the prepared base), imagenet-clip and sift1m (single point).
 #    Synthetic sources come from mameans.datasets.make_dataset(kind, n_train, n_eval=10_000,
 #    d=128, k=1024, seed, device) -- a CPU torch.Generator seeded with `seed`, so every cell is
 #    reproducible from that one call and the resolved recipe is stored in the JSON.
