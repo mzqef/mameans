@@ -430,29 +430,56 @@ def torch_assign_top1(
     centroids: torch.Tensor,
     x_norm_cached: torch.Tensor | None = None,
     col_chunk: int = 4096,
+    row_chunk: int | None = None,
 ) -> tuple[torch.Tensor, torch.Tensor]:
-    """100% Operator-Neutral Standard PyTorch FP32 exact assignment primitive."""
+    """100% Operator-Neutral Standard PyTorch FP32 exact assignment primitive.
+
+    Both the row and the centroid axis are tiled so the transient score matrix
+    never exceeds ``row_chunk * min(k, col_chunk)`` elements.  Tiling is exact:
+    each row's argmin and minimum are computed independently, so the result is
+    bit-identical to the single-shot expression while allowing the upstream
+    batch-size law to stay untouched at multi-million-row scale.
+    """
     xf = x if x.dtype == torch.float32 else x.to(torch.float32)
     cf = centroids if centroids.dtype == torch.float32 else centroids.to(torch.float32)
     xn = x_norm_cached if x_norm_cached is not None else (xf * xf).sum(dim=1)
     cn = (cf * cf).sum(dim=1)
     k = cf.shape[0]
-    if k <= col_chunk:
-        scores = cn.unsqueeze(0) - 2.0 * (xf @ cf.T)
-        min_s, idx = scores.min(dim=1)
-        return idx.to(torch.int64), torch.clamp_min(xn + min_s, 0.0)
-
     b = xf.shape[0]
-    best_s = torch.full((b,), float("inf"), device=xf.device, dtype=torch.float32)
-    best_i = torch.zeros((b,), device=xf.device, dtype=torch.int64)
-    for c0 in range(0, k, col_chunk):
-        c1 = min(c0 + col_chunk, k)
-        scores = cn[c0:c1].unsqueeze(0) - 2.0 * (xf @ cf[c0:c1].T)
-        ms, mi = scores.min(dim=1)
-        better = ms < best_s
-        best_s = torch.where(better, ms, best_s)
-        best_i = torch.where(better, mi + c0, best_i)
-    return best_i, torch.clamp_min(xn + best_s, 0.0)
+    if row_chunk is None:
+        # ~0.5 GiB of FP32 scores per tile.
+        row_chunk = max(1, (1 << 27) // max(1, min(k, col_chunk)))
+    if b <= row_chunk:
+        rows = [(0, b)]
+    else:
+        rows = [(r0, min(r0 + row_chunk, b)) for r0 in range(0, b, row_chunk)]
+
+    out_i: list[torch.Tensor] = []
+    out_s: list[torch.Tensor] = []
+    for r0, r1 in rows:
+        xr = xf[r0:r1]
+        if k <= col_chunk:
+            scores = cn.unsqueeze(0) - 2.0 * (xr @ cf.T)
+            min_s, idx = scores.min(dim=1)
+            out_i.append(idx.to(torch.int64))
+            out_s.append(torch.clamp_min(xn[r0:r1] + min_s, 0.0))
+            continue
+        bb = r1 - r0
+        best_s = torch.full((bb,), float("inf"), device=xf.device, dtype=torch.float32)
+        best_i = torch.zeros((bb,), device=xf.device, dtype=torch.int64)
+        for c0 in range(0, k, col_chunk):
+            c1 = min(c0 + col_chunk, k)
+            scores = cn[c0:c1].unsqueeze(0) - 2.0 * (xr @ cf[c0:c1].T)
+            ms, mi = scores.min(dim=1)
+            better = ms < best_s
+            best_s = torch.where(better, ms, best_s)
+            best_i = torch.where(better, mi + c0, best_i)
+        out_i.append(best_i)
+        out_s.append(torch.clamp_min(xn[r0:r1] + best_s, 0.0))
+
+    if len(out_i) == 1:
+        return out_i[0], out_s[0]
+    return torch.cat(out_i), torch.cat(out_s)
 
 
 @torch.no_grad()

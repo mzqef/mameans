@@ -80,7 +80,7 @@ PYTHONPATH=src python benchmarks/summarize_real_tta.py
 PYTHONPATH=src CUDA_VISIBLE_DEVICES=0 python benchmarks/run_ma_frontier_10seed.py \
     --datasets sift1m deep10m cohere10m --ks 1024 4096 --seeds 42 43 44 45 46 47 48 49 50 51
 
-# 9. Doubling-grid scaling study (n = 1M, 2M, 4M, 8M, 10M): e-means vs the MA family only.
+# 9. Doubling-grid scaling study, Layer 2 (n = 1M, 2M, 4M, 8M, 10M): e-means vs the MA family only.
 #    Fits T(e) = S + e*T_ep and reports the marginal per-row cost, the 5-epoch ratio and the
 #    overtake epoch.  Real sources: deep10m (up to 9.97M), nyc-taxi-4d (up to 19.98M),
 #    cohere10m (up to 4M, VRAM-capped), imagenet-clip and sift1m (single point).
@@ -90,6 +90,14 @@ PYTHONPATH=src CUDA_VISIBLE_DEVICES=0 python benchmarks/run_ma_frontier_10seed.p
 #    Writes results/scaling_study.json.
 PYTHONPATH=src CUDA_VISIBLE_DEVICES=0 python benchmarks/run_scaling_study.py \
     --out results/scaling_study.json
+
+# 9a. Layer-1 re-run of the same grid in operator-neutral PyTorch FP32
+#     (`precision="torch_fp32"` on both sides, no Triton/CUDA-Graph/async CPU),
+#     so the row-count trend is free of kernel-engineering confounds.
+#     Resumable: finished cells are reused on restart.
+#     Writes results/scaling_study_layer1.json.
+PYTHONPATH=src CUDA_VISIBLE_DEVICES=0 python benchmarks/run_scaling_study_layer1.py \
+    --seeds 42 43 44 --epochs 1 3 5 --out results/scaling_study_layer1.json
 
 # 9b. Non-EMA reference solvers on the same doubling grid (Flash 25it, Lloyd++ 25ep, MBKM 5ep,
 #     SR-MBKM 3ep), each at its published budget.  This run does not modify scaling_study.json;
