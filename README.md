@@ -10,7 +10,26 @@
 6. **Flash-KMeans** (Triton FlashAssign + sort-inverse update, `arXiv:2603.09229`) — [src/mameans/baselines/flash_kmeans.py](./src/mameans/baselines/flash_kmeans.py)
 7. **Exact geometric-pruning k-means** (Elkan, Hamerly, Ball) with distance-evaluation accounting — [src/mameans/baselines/geometric_pruning.py](./src/mameans/baselines/geometric_pruning.py)
 
-## Core Architecture
+## Current Release: `mameans2` (Adaptive Elastic Contraction + Fused Coordinate-Wise Over-Relaxation)
+
+The latest implementation lives in [src/mameans2/](./src/mameans2) and extends `e-means`' scaling-law and `closing_mean` foundation beyond fixed-$K$, linear convex ($w \in [0, 1]$) updates while keeping strictly $O(1)$-in-$n$ auxiliary memory:
+
+- **Adaptive Elastic Multi-Candidate Pool ($K \to K' \to K$)** ([src/mameans2/solver.py](./src/mameans2/solver.py)): Spawns candidate centroids on high-distortion clusters via Poisson-calibrated SSE gating and vectorized 2-step local 2-means, co-evolves $K'$ candidates across non-monotone barriers, and contracts $K' \to K$ in $O(\log(K'-K))$ GPU waves via Benzécri reciprocal-nearest-neighbor (RNN) Huygens–Ward merging (`~1.5–4 ms`), with strict `EffEp <= nepochs` budget equalization.
+- **Single-Kernel Fused Triton Coordinate-Wise Over-Relaxation (`CoordOR-EMA`)** ([src/mameans2/triton_coord_or.py](./src/mameans2/triton_coord_or.py)): Tracks per-coordinate residual persistence to compute anisotropic Aitken diagonal weights $w_{j,d} \in [0.25\,w_{\text{ema}}, 1.85]$ ($w_{j,d} > 1$ along smoothly shifting Voronoi walls, damped on noisy axes) in a single warp-safe CTA kernel (`< 7.6e-6` FP32 parity, `~12–40 µs/step`).
+- **Unified Global Default (`MAMeans2Config.default`)** ([src/mameans2/config.py](./src/mameans2/config.py)): Zero per-dataset tuning across all nine real and synthetic benchmarks; verified by 41 automated `pytest` tests ([tests/test_mameans2.py](./tests/test_mameans2.py) + core/out-of-core suite).
+
+```bash
+# Run the full 41-test suite (32 core/OOC/baseline tests + 9 mameans2 theory/Triton/Ward tests)
+PYTHONPATH=src CUDA_VISIBLE_DEVICES=0 python -m pytest -v tests
+
+# Reproduce all MA-Means v2 paper JSONs (10-seed real, Layer-1 FP32 incl. 10M Deep10M, 10M scaling, equal-distortion)
+PYTHONPATH=src CUDA_VISIBLE_DEVICES=0 python benchmarks/mameans2/run_paper_suite.py
+
+# Regenerate figures into results/figures/
+PYTHONPATH=src python benchmarks/mameans2/generate_v2_figures.py --outdir results/figures
+```
+
+## Core Architecture (Out-of-Core Engine & Multi-Horizon Memory)
 
 - **Bounded Multi-Horizon Memory Tables** ([src/mameans/memory/tables.py](./src/mameans/memory/tables.py)):
   - $\mathcal{M}_{\text{cluster}}$: $O(K H r + K H_c D + K D)$ bounded table of anchor-aligned isometric innovation sketches, cross-step inner products, GPU-resident directional centroid velocity memory $\mathcal{M}_{\text{vel}}$ (gated by dimension-invariant alignment $z_k = \sqrt{D}\cos(\delta_k, v_k)$), per-cluster EMA distortion $E_j$, multi-step raw hit counts, exact GPU $(K \times K)$ Huygens–Ward competitor graph $\mathcal{M}_{\text{ward}}$, cooldown locks, and 2-slot compressed Euclidean chord checkpoints (`int8_chord` default with IEEE-754 subnormal-safe FP32 scales + exact `nextafter(+inf)` rounding radius, or `pyth_sketch` with deterministic orthogonal path-sum `cum_perp`).
@@ -26,7 +45,7 @@
 ## Reproducing Tests, Benchmarks, and Figures
 
 ```bash
-# 1. Run all 32 theoretical invariant, adversarial boundary, Triton/CUDA-Graph parity & real-data tests
+# 1. Run all 41 theoretical invariant, adversarial boundary, Triton/CoordOR/CUDA-Graph parity & real-data tests
 PYTHONPATH=src CUDA_VISIBLE_DEVICES=0 python -m pytest -v tests
 
 # 2. Run 10-seed multi-suite synthetic benchmark across K=1024 and K=4096 (writes benchmarks/benchmark_results.json)

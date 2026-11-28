@@ -14,6 +14,7 @@ results/backup_*/
 # separately; this repository is code + evidence only.
 # ---------------------------------------------------------------------------
 paper/
+paper_v2/
 *.aux
 *.log
 *.out

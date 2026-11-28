@@ -1,0 +1,243 @@
+from __future__ import annotations
+
+import json
+import statistics
+import time
+from pathlib import Path
+
+import torch
+
+from mameans.baselines.official_emeans import fit_official_emeans
+from mameans.config import MAMeansConfig
+from mameans.datasets import make_dataset
+from mameans.datasets_real import load_real_dataset
+from mameans.metrics import evaluate_clustering
+from mameans.solver import MAMeans
+from mameans2 import MAMeans2, MAMeans2Config
+
+
+def run_suite(
+    name: str,
+    x_train: torch.Tensor,
+    x_test: torch.Tensor,
+    k: int,
+    seeds: list[int],
+    nepochs: float = 5.0,
+) -> dict:
+    d = int(x_train.shape[1])
+    n = int(x_train.shape[0])
+
+    variants: list[tuple[str, object]] = [
+        ("e-means(5ep)", lambda s: fit_official_emeans(x_train, k, nepochs=nepochs, seed=s)),
+        ("e-means(25ep)", lambda s: fit_official_emeans(x_train, k, nepochs=25.0, seed=s)),
+        (
+            "MA-Core-v1(5ep)",
+            lambda s: MAMeans(
+                d,
+                k,
+                MAMeansConfig(
+                    nepochs=nepochs,
+                    precision="bf16",
+                    seed=s,
+                    enable_neyman_sampling=False,
+                    enable_exact_tile_bypass=False,
+                    enable_hetero_cpu_shadow=False,
+                ),
+            ).fit(x_train),
+        ),
+        (
+            "MA2-Base",
+            lambda s: MAMeans2(d, k, MAMeans2Config(nepochs=nepochs, seed=s)).fit(x_train),
+        ),
+        (
+            "MA2-Anderson(m=4)",
+            lambda s: MAMeans2(
+                d, k, MAMeans2Config(nepochs=nepochs, seed=s, enable_anderson=True, anderson_m=4, anderson_reg=0.05)
+            ).fit(x_train),
+        ),
+        (
+            "MA2-OverRelax(sc)",
+            lambda s: MAMeans2(
+                d, k, MAMeans2Config(nepochs=nepochs, seed=s, enable_overrelax=True, overrelax_max_w=1.85)
+            ).fit(x_train),
+        ),
+        (
+            "MA2-OverRelax(crd)",
+            lambda s: MAMeans2(
+                d,
+                k,
+                MAMeans2Config(
+                    nepochs=nepochs, seed=s, enable_overrelax=True, overrelax_coord_wise=True, overrelax_max_w=1.85
+                ),
+            ).fit(x_train),
+        ),
+        (
+            "MA2-CandBank(Hdg)",
+            lambda s: MAMeans2(
+                d,
+                k,
+                MAMeans2Config(
+                    nepochs=nepochs,
+                    seed=s,
+                    enable_candidate_bank=True,
+                    candidate_mode="hedge",
+                    enable_overrelax=True,
+                ),
+            ).fit(x_train),
+        ),
+        (
+            "MA2-CandBank(AA)",
+            lambda s: MAMeans2(
+                d,
+                k,
+                MAMeans2Config(
+                    nepochs=nepochs,
+                    seed=s,
+                    enable_candidate_bank=True,
+                    candidate_mode="hedge",
+                    enable_anderson=True,
+                    anderson_m=4,
+                    anderson_reg=0.05,
+                ),
+            ).fit(x_train),
+        ),
+        (
+            "MA2-OverClust(+25%)",
+            lambda s: MAMeans2(
+                d,
+                k,
+                MAMeans2Config(
+                    nepochs=nepochs,
+                    seed=s,
+                    overcluster_ratio=0.25,
+                    overcluster_contract_at_frac=0.65,
+                    overcluster_budget_equalize=True,
+                ),
+            ).fit(x_train),
+        ),
+        (
+            "MA2-OverClust(+50%)",
+            lambda s: MAMeans2(
+                d,
+                k,
+                MAMeans2Config(
+                    nepochs=nepochs,
+                    seed=s,
+                    overcluster_ratio=0.50,
+                    overcluster_contract_at_frac=0.65,
+                    overcluster_budget_equalize=True,
+                ),
+            ).fit(x_train),
+        ),
+        (
+            "MA2-Robust(Huber)",
+            lambda s: MAMeans2(
+                d, k, MAMeans2Config(nepochs=nepochs, seed=s, enable_robust_weights=True, robust_huber_k=3.0)
+            ).fit(x_train),
+        ),
+        (
+            "MA2-OC25+AA+Bank",
+            lambda s: MAMeans2(
+                d,
+                k,
+                MAMeans2Config(
+                    nepochs=nepochs,
+                    seed=s,
+                    overcluster_ratio=0.25,
+                    overcluster_contract_at_frac=0.65,
+                    overcluster_budget_equalize=True,
+                    enable_anderson=True,
+                    anderson_m=4,
+                    anderson_reg=0.05,
+                    enable_candidate_bank=True,
+                    candidate_mode="hedge",
+                ),
+            ).fit(x_train),
+        ),
+    ]
+
+    # Warmup GPU kernels once
+    _ = variants[0][1](seeds[0])
+    _ = variants[3][1](seeds[0])
+
+    print(f"\n==================== {name} (n={n}, D={d}, K={k}, seeds={seeds}) ====================")
+    print(f"{'Method':<22} {'Test MSE (med±std)':>22} {'Δ vs em5':>9} {'Δ vs em25':>10} {'EffEp':>6} {'Time(ms)':>9} {'Dead':>5}")
+    print("-" * 92)
+
+    out = {}
+    em5_med = None
+    em25_med = None
+
+    for label, fn in variants:
+        mses, times, effs, deads = [], [], [], []
+        last_extra = {}
+        for s in seeds:
+            res = fn(s)
+            ev = evaluate_clustering(x_train, x_test, res.centroids)
+            mses.append(ev.test_mse)
+            times.append(res.wall_time_sec * 1e3)
+            effs.append(res.distance_evals / max(1.0, n * k))
+            deads.append(ev.dead_clusters)
+            last_extra = res.extra or {}
+
+        med_mse = statistics.median(mses)
+        std_mse = statistics.stdev(mses) if len(mses) > 1 else 0.0
+        med_t = statistics.median(times)
+        med_ep = statistics.median(effs)
+        med_dead = statistics.median(deads)
+
+        if label == "e-means(5ep)":
+            em5_med = med_mse
+        elif label == "e-means(25ep)":
+            em25_med = med_mse
+
+        d5 = 100.0 * (med_mse - em5_med) / em5_med if em5_med else 0.0
+        d25 = 100.0 * (med_mse - em25_med) / em25_med if em25_med else 0.0
+        print(
+            f"{label:<22} {med_mse:13.5f} ± {std_mse:7.5f} {d5:+8.3f}% {d25:+9.3f}% {med_ep:6.2f} {med_t:9.1f} {med_dead:5.1f}"
+        )
+        out[label] = {
+            "mse_med": med_mse,
+            "mse_std": std_mse,
+            "delta_em5_pct": d5,
+            "delta_em25_pct": d25,
+            "eff_ep": med_ep,
+            "time_ms": med_t,
+            "dead": med_dead,
+            "extra": {k2: v2 for k2, v2 in last_extra.items() if isinstance(v2, (int, float, str, list))},
+        }
+    return out
+
+
+def main() -> None:
+    torch.backends.cuda.matmul.allow_tf32 = True
+    seeds = [42, 43, 44]
+    all_res = {}
+
+    # 1) Synthetic suites (fast, clean mechanism signal)
+    for kind in ["gaussian_balanced", "multiscale_trap"]:
+        ds = make_dataset(kind, n_train=200_000, n_eval=10_000, d=128, k=1024, seed=42, device="cuda")
+        all_res[kind] = run_suite(kind, ds.x_train, ds.x_test, 1024, seeds)
+        del ds
+        torch.cuda.empty_cache()
+
+    # 2) Real benchmarks across R1, R2, R3
+    real_jobs = [
+        ("sift1m", 980_000, 1024),
+        ("deep10m", 1_000_000, 1024),
+        ("imagenet-clip", 1_000_000, 1024),
+        ("nyc-taxi-4d", 2_000_000, 1024),
+    ]
+    for key, n_tr, k in real_jobs:
+        ds = load_real_dataset(key, n_train=n_tr, seed=0, device="cuda")
+        all_res[f"{key}_k{k}"] = run_suite(f"{key} (K={k})", ds.x_train, ds.x_test, k, seeds)
+        del ds
+        torch.cuda.empty_cache()
+
+    out_path = Path("benchmarks/mameans2/exp1_mechanisms.json")
+    out_path.write_text(json.dumps(all_res, indent=2))
+    print(f"\nSaved full results to {out_path}")
+
+
+if __name__ == "__main__":
+    main()
